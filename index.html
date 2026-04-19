@@ -1,0 +1,1914 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>台灣漫畫 × 在地飲食 × 創作生態</title>
+  <style>
+    :root {
+      --bg: #f6efe4;
+      --bg-paper: #fffdf8;
+      --bg-soft: #fbf7ef;
+      --ink: #2f241d;
+      --muted: #6e6056;
+      --brown: #5e4232;
+      --brown-deep: #402a20;
+      --green: #52644f;
+      --brick: #9b5945;
+      --gold: #a7834f;
+      --line: rgba(94, 66, 50, 0.14);
+      --shadow: 0 18px 40px rgba(73, 47, 28, 0.08);
+      --shadow-soft: 0 10px 22px rgba(73, 47, 28, 0.06);
+      --radius-lg: 28px;
+      --radius-md: 20px;
+      --radius-sm: 14px;
+      --max-width: 1160px;
+      --transition: 0.4s ease;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: "Noto Serif TC", "PingFang TC", "Microsoft JhengHei", serif;
+      line-height: 1.8;
+      background:
+        radial-gradient(circle at 8% 10%, rgba(155, 89, 69, 0.08), transparent 20%),
+        radial-gradient(circle at 90% 6%, rgba(82, 100, 79, 0.08), transparent 18%),
+        linear-gradient(180deg, #f8f2e8 0%, #f4ebde 100%);
+      position: relative;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.22;
+      background-image:
+        linear-gradient(rgba(94, 66, 50, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(94, 66, 50, 0.03) 1px, transparent 1px);
+      background-size: 30px 30px;
+      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.34), rgba(0, 0, 0, 0.08));
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.18;
+      background:
+        radial-gradient(circle at 15% 84%, rgba(167, 131, 79, 0.14), transparent 12%),
+        radial-gradient(circle at 82% 72%, rgba(155, 89, 69, 0.1), transparent 13%);
+    }
+
+    h1, h2, h3, h4, p {
+      margin: 0;
+    }
+
+    button {
+      font: inherit;
+      border: none;
+      cursor: pointer;
+    }
+
+    .page {
+      width: min(calc(100% - 32px), var(--max-width));
+      margin: 0 auto;
+      padding: 24px 0 64px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero,
+    .section {
+      position: relative;
+      overflow: hidden;
+      border-radius: 30px;
+      background: rgba(255, 253, 248, 0.92);
+      border: 1px solid rgba(94, 66, 50, 0.08);
+      box-shadow: var(--shadow);
+    }
+
+    .hero {
+      padding: 38px;
+      margin-bottom: 28px;
+      background:
+        linear-gradient(135deg, rgba(255, 253, 248, 0.95), rgba(251, 247, 239, 0.92)),
+        var(--bg-paper);
+    }
+
+    .hero::before,
+    .section::before {
+      content: "";
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      right: -80px;
+      top: -80px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(167, 131, 79, 0.12), transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      left: -72px;
+      bottom: -72px;
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(82, 100, 79, 0.11), transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(260px, 0.75fr);
+      gap: 26px;
+      align-items: end;
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(155, 89, 69, 0.08);
+      color: var(--brick);
+      font-size: 0.92rem;
+      letter-spacing: 0.06em;
+    }
+
+    .kicker::before {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--brick);
+      box-shadow: 18px 0 0 rgba(155, 89, 69, 0.35), 36px 0 0 rgba(155, 89, 69, 0.18);
+      margin-right: 30px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 4rem);
+      line-height: 1.16;
+      letter-spacing: 0.02em;
+      margin-bottom: 18px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.04rem;
+      max-width: 60ch;
+    }
+
+    .hero-note {
+      padding: 22px;
+      border-radius: 22px;
+      background: rgba(255, 253, 248, 0.8);
+      border: 1px solid rgba(94, 66, 50, 0.1);
+      box-shadow: var(--shadow-soft);
+      backdrop-filter: blur(10px);
+    }
+
+    .hero-note h2 {
+      color: var(--green);
+      font-size: 1rem;
+      margin-bottom: 10px;
+    }
+
+    .hero-note p + p {
+      margin-top: 10px;
+    }
+
+    .section {
+      padding: 32px;
+      margin-top: 28px;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .section-tag {
+      display: inline-block;
+      margin-bottom: 10px;
+      color: var(--gold);
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+    }
+
+    .section h2 {
+      font-size: clamp(1.6rem, 2.8vw, 2.3rem);
+      margin-bottom: 8px;
+    }
+
+    .section p {
+      color: var(--muted);
+    }
+
+    .focus-chip {
+      align-self: flex-start;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(82, 100, 79, 0.08);
+      color: var(--green);
+      font-size: 0.92rem;
+    }
+
+    .card,
+    .option-card,
+    .timeline-card,
+    .detail-card,
+    .match-card,
+    .vote-card,
+    .summary-card,
+    .insight-card {
+      border-radius: var(--radius-md);
+      background: var(--bg-paper);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .option-card,
+    .vote-card {
+      padding: 18px;
+      text-align: left;
+      transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition), opacity var(--transition);
+    }
+
+    .option-card:hover,
+    .option-card:focus-visible,
+    .vote-card:hover,
+    .vote-card:focus-visible,
+    .match-card:hover,
+    .role-node:hover {
+      transform: translateY(-2px) scale(1.01);
+      border-color: rgba(155, 89, 69, 0.32);
+      box-shadow: 0 16px 30px rgba(73, 47, 28, 0.08);
+    }
+
+    .option-card strong,
+    .vote-card strong {
+      display: block;
+      font-size: 1.03rem;
+      margin-bottom: 8px;
+    }
+
+    .feedback {
+      display: none;
+      margin-top: 18px;
+      padding: 16px 18px;
+      border-radius: 16px;
+      background: rgba(82, 100, 79, 0.07);
+      border: 1px solid rgba(82, 100, 79, 0.14);
+    }
+
+    .feedback.show {
+      display: block;
+    }
+
+    .feedback.error {
+      background: rgba(155, 89, 69, 0.08);
+      border-color: rgba(155, 89, 69, 0.14);
+    }
+
+    .feedback strong {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--brown);
+    }
+
+    .timeline-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .timeline-card {
+      padding: 18px;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: 16px;
+      align-items: center;
+      transition: transform var(--transition), border-color var(--transition), background var(--transition), opacity var(--transition);
+    }
+
+    .timeline-card.dragging {
+      opacity: 0.75;
+    }
+
+    .timeline-card[data-state="wrong"] {
+      border-color: rgba(155, 89, 69, 0.46);
+      background: rgba(155, 89, 69, 0.05);
+    }
+
+    .timeline-card[data-state="right"] {
+      border-color: rgba(82, 100, 79, 0.3);
+    }
+
+    .drag-handle {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: rgba(167, 131, 79, 0.1);
+      color: var(--gold);
+      display: grid;
+      place-items: center;
+      font-size: 1.1rem;
+      user-select: none;
+    }
+
+    .timeline-year {
+      display: inline-block;
+      margin-bottom: 6px;
+      color: var(--brick);
+      font-size: 0.9rem;
+      letter-spacing: 0.06em;
+    }
+
+    .timeline-main strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .timeline-explainer {
+      display: none;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(94, 66, 50, 0.16);
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .timeline-card.revealed .timeline-explainer {
+      display: block;
+    }
+
+    .timeline-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .mini-btn,
+    .action-btn {
+      border-radius: 12px;
+      transition: transform var(--transition), background var(--transition), opacity var(--transition);
+    }
+
+    .mini-btn {
+      width: 40px;
+      height: 40px;
+      background: rgba(94, 66, 50, 0.08);
+      color: var(--brown);
+    }
+
+    .action-row {
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .action-btn {
+      padding: 12px 18px;
+      background: var(--brown);
+      color: #fffaf3;
+      box-shadow: 0 10px 20px rgba(94, 66, 50, 0.14);
+    }
+
+    .action-btn.secondary {
+      background: rgba(94, 66, 50, 0.08);
+      color: var(--brown);
+      box-shadow: none;
+    }
+
+    .hint-text {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .ecosystem-wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 320px;
+      gap: 26px;
+      align-items: center;
+    }
+
+    .ecosystem-stage {
+      position: relative;
+      min-height: 640px;
+      border-radius: 26px;
+      background:
+        radial-gradient(circle at center, rgba(255, 253, 248, 0.94), rgba(245, 239, 228, 0.92));
+      border: 1px solid rgba(94, 66, 50, 0.08);
+      overflow: hidden;
+    }
+
+    .steam {
+      position: absolute;
+      width: 130px;
+      height: 90px;
+      opacity: 0.12;
+      pointer-events: none;
+    }
+
+    .steam path {
+      fill: none;
+      stroke: var(--brick);
+      stroke-width: 2;
+      stroke-linecap: round;
+    }
+
+    .steam-a {
+      top: 34px;
+      left: 90px;
+    }
+
+    .steam-b {
+      bottom: 40px;
+      right: 90px;
+    }
+
+    .center-piece {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 220px;
+      height: 220px;
+      transform: translate(-50%, -50%) scale(0.92);
+      opacity: 0;
+      transition: opacity 0.8s ease, transform 0.8s ease;
+      z-index: 2;
+    }
+
+    .section.in-view .center-piece {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    .center-card {
+      width: 100%;
+      height: 100%;
+      border-radius: 30px;
+      border: 1px solid rgba(94, 66, 50, 0.1);
+      background: linear-gradient(145deg, rgba(255, 253, 248, 0.96), rgba(243, 235, 222, 0.95));
+      box-shadow: var(--shadow);
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 24px;
+    }
+
+    .center-card svg {
+      width: 88px;
+      height: 88px;
+      margin-bottom: 12px;
+    }
+
+    .center-card strong {
+      display: block;
+      font-size: 1.15rem;
+      margin-bottom: 6px;
+      color: var(--brown-deep);
+    }
+
+    .center-card span {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .connection-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .connection-line {
+      fill: none;
+      stroke: rgba(82, 100, 79, 0.42);
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-dasharray: 1000;
+      stroke-dashoffset: 1000;
+      opacity: 0;
+      transition: stroke-dashoffset 1s ease, opacity 0.5s ease;
+    }
+
+    .section.in-view .connection-line {
+      stroke-dashoffset: 0;
+      opacity: 1;
+    }
+
+    .section.in-view .connection-line:nth-child(1) { transition-delay: 0.2s; }
+    .section.in-view .connection-line:nth-child(2) { transition-delay: 0.35s; }
+    .section.in-view .connection-line:nth-child(3) { transition-delay: 0.5s; }
+    .section.in-view .connection-line:nth-child(4) { transition-delay: 0.65s; }
+    .section.in-view .connection-line:nth-child(5) { transition-delay: 0.8s; }
+    .section.in-view .connection-line:nth-child(6) { transition-delay: 0.95s; }
+
+    .role-node {
+      position: absolute;
+      width: 150px;
+      min-height: 126px;
+      padding: 14px 12px 12px;
+      border-radius: 22px;
+      background: rgba(255, 253, 248, 0.95);
+      border: 1px solid rgba(94, 66, 50, 0.1);
+      box-shadow: var(--shadow-soft);
+      text-align: center;
+      transform: translate(-50%, -50%) scale(0.9);
+      opacity: 0;
+      transition: transform 0.6s ease, opacity 0.6s ease, filter 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+      z-index: 3;
+    }
+
+    .section.in-view .role-node {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    .section.in-view .role-node:nth-of-type(1) { transition-delay: 0.25s; }
+    .section.in-view .role-node:nth-of-type(2) { transition-delay: 0.38s; }
+    .section.in-view .role-node:nth-of-type(3) { transition-delay: 0.51s; }
+    .section.in-view .role-node:nth-of-type(4) { transition-delay: 0.64s; }
+    .section.in-view .role-node:nth-of-type(5) { transition-delay: 0.77s; }
+    .section.in-view .role-node:nth-of-type(6) { transition-delay: 0.9s; }
+
+    .role-node svg {
+      width: 42px;
+      height: 42px;
+      margin-bottom: 10px;
+    }
+
+    .role-node strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--brown-deep);
+      font-size: 0.98rem;
+    }
+
+    .role-node span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.84rem;
+      line-height: 1.5;
+    }
+
+    .role-node.active {
+      transform: translate(-50%, -50%) scale(1.08);
+      border-color: rgba(155, 89, 69, 0.4);
+      box-shadow: 0 20px 34px rgba(73, 47, 28, 0.12);
+    }
+
+    .ecosystem-stage.dimmed .role-node:not(.active),
+    .ecosystem-stage.dimmed .center-piece:not(.active) {
+      filter: grayscale(0.1);
+      opacity: 0.36;
+    }
+
+    .detail-card {
+      min-height: 280px;
+      padding: 22px;
+      background:
+        linear-gradient(145deg, rgba(255, 253, 248, 0.96), rgba(245, 239, 228, 0.94));
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .detail-card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 10px;
+      color: var(--brown-deep);
+    }
+
+    .detail-card p + p {
+      margin-top: 12px;
+    }
+
+    .detail-label {
+      display: inline-block;
+      margin-bottom: 12px;
+      color: var(--gold);
+      font-size: 0.84rem;
+      letter-spacing: 0.08em;
+    }
+
+    .match-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+      gap: 18px;
+    }
+
+    .match-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .match-card {
+      padding: 16px;
+      transition: transform var(--transition), border-color var(--transition), background var(--transition);
+    }
+
+    .match-role {
+      width: 100%;
+      text-align: left;
+      padding: 0;
+      background: transparent;
+      color: inherit;
+    }
+
+    .match-role strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .match-role span,
+    .match-desc {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .drop-zone {
+      margin-top: 10px;
+      min-height: 64px;
+      padding: 14px;
+      border-radius: 14px;
+      border: 1px dashed rgba(94, 66, 50, 0.24);
+      background: rgba(255, 252, 246, 0.82);
+      transition: border-color var(--transition), background var(--transition);
+    }
+
+    .drop-zone.active {
+      border-color: rgba(82, 100, 79, 0.45);
+      background: rgba(82, 100, 79, 0.06);
+    }
+
+    .drop-zone.correct {
+      border-style: solid;
+      border-color: rgba(82, 100, 79, 0.42);
+      background: rgba(82, 100, 79, 0.08);
+    }
+
+    .drop-zone.wrong {
+      border-style: solid;
+      border-color: rgba(155, 89, 69, 0.42);
+      background: rgba(155, 89, 69, 0.05);
+    }
+
+    .chip-row {
+      display: none;
+      margin-top: 12px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .chip-row.show {
+      display: flex;
+    }
+
+    .chip-btn {
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(155, 89, 69, 0.08);
+      color: var(--brick);
+    }
+
+    .chip-btn[disabled] {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+
+    .vote-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .vote-card.selected {
+      border-color: rgba(155, 89, 69, 0.34);
+      background: rgba(255, 251, 244, 0.95);
+    }
+
+    .vote-card small {
+      display: block;
+      margin-top: 6px;
+      color: var(--muted);
+    }
+
+    .result-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .result-item {
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: rgba(255, 253, 248, 0.88);
+      border: 1px solid rgba(94, 66, 50, 0.1);
+    }
+
+    .bar-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 10px;
+      align-items: center;
+      margin-top: 8px;
+    }
+
+    .bar {
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(94, 66, 50, 0.08);
+      overflow: hidden;
+    }
+
+    .bar span {
+      display: block;
+      width: 0;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--brick), var(--gold));
+      transition: width 0.6s ease;
+    }
+
+    .summary-layout {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .summary-card {
+      padding: 28px;
+      background:
+        linear-gradient(145deg, rgba(255, 253, 248, 0.96), rgba(243, 235, 222, 0.94));
+      position: relative;
+      overflow: hidden;
+    }
+
+    .summary-card::before {
+      content: "";
+      position: absolute;
+      inset: auto -12px -30px auto;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(82, 100, 79, 0.12), transparent 68%);
+      pointer-events: none;
+    }
+
+    .summary-label {
+      display: inline-block;
+      margin-bottom: 12px;
+      color: var(--gold);
+      font-size: 0.84rem;
+      letter-spacing: 0.08em;
+    }
+
+    .summary-card h3 {
+      font-size: clamp(1.7rem, 3vw, 2.5rem);
+      line-height: 1.3;
+      margin-bottom: 12px;
+      max-width: 14ch;
+    }
+
+    .summary-focus {
+      display: inline-block;
+      margin: 4px 0 16px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(82, 100, 79, 0.1);
+      color: var(--green);
+    }
+
+    .insight-stack {
+      display: grid;
+      gap: 14px;
+    }
+
+    .insight-card {
+      padding: 18px;
+    }
+
+    .insight-card h4 {
+      font-size: 1rem;
+      color: var(--brown);
+      margin-bottom: 6px;
+    }
+
+    .animate {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .section.in-view .animate,
+    .hero.in-view .animate {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .animate.delay-1 { transition-delay: 0.08s; }
+    .animate.delay-2 { transition-delay: 0.16s; }
+    .animate.delay-3 { transition-delay: 0.24s; }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid,
+      .ecosystem-wrap,
+      .match-layout,
+      .summary-layout,
+      .grid-2,
+      .vote-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .page {
+        width: min(calc(100% - 20px), var(--max-width));
+      }
+
+      .hero,
+      .section {
+        padding: 22px;
+        border-radius: 24px;
+      }
+
+      .ecosystem-stage {
+        min-height: auto;
+        padding: 18px;
+      }
+
+      .connection-layer {
+        display: none;
+      }
+
+      .center-piece,
+      .role-node {
+        position: relative;
+        left: auto;
+        top: auto;
+        width: 100%;
+        transform: none;
+      }
+
+      .center-piece {
+        margin: 0 0 16px;
+        height: auto;
+        opacity: 1;
+      }
+
+      .section.in-view .center-piece {
+        transform: none;
+      }
+
+      .role-node {
+        margin-top: 12px;
+        opacity: 1;
+      }
+
+      .section.in-view .role-node {
+        transform: none;
+      }
+
+      .role-node.active {
+        transform: scale(1.02);
+      }
+
+      .steam {
+        display: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .timeline-card {
+        grid-template-columns: 1fr;
+      }
+
+      .drag-handle {
+        width: 100%;
+      }
+
+      .timeline-controls {
+        flex-direction: row;
+      }
+
+      .focus-chip {
+        white-space: normal;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="hero animate-target">
+      <div class="kicker animate">互動式文化專題</div>
+      <div class="hero-grid">
+        <div>
+          <h1 class="animate delay-1">台灣漫畫如何在飲食裡，畫出文化記憶與創作生態</h1>
+          <p class="animate delay-2">
+            在台灣漫畫裡，飲食不只是味道，也常是一段地方記憶、情感關係與歷史線索。這份互動頁面不把讀者放在題目外，而是邀請你走進創作現場，理解一部作品如何由田調、資料、制度與出版市場慢慢成形。
+          </p>
+        </div>
+        <aside class="hero-note animate delay-3">
+          <h2>閱讀提示</h2>
+          <p>每一段互動都對應一個理解重點，重點不是分數，而是看見創作生態如何彼此接力。</p>
+          <p>所有題目、角色、年份與說明都寫在 JavaScript 的 JSON 資料區，後續可直接替換。</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="warmup-section">
+      <div class="section-head">
+        <div>
+          <span class="section-tag">A. 開場暖身</span>
+          <h2>你是哪一種臺漫觀眾？</h2>
+          <p>你的閱讀入口，往往也會決定你怎麼理解一部飲食漫畫。</p>
+        </div>
+        <div class="focus-chip">理解重點：飲食漫畫承載的常不只是食物，而是敘事與情感</div>
+      </div>
+      <div id="warmup-grid" class="grid-2"></div>
+      <div id="warmup-feedback" class="feedback" aria-live="polite"></div>
+    </section>
+
+    <section class="section" id="timeline-section">
+      <div class="section-head">
+        <div>
+          <span class="section-tag">B. 生態時間軸</span>
+          <h2>把臺漫生態的關鍵節點排對</h2>
+          <p>資料、政策與出版資源不是同時到位，順序看清楚了，產業輪廓才會浮現。</p>
+        </div>
+        <div class="focus-chip">理解重點：生態成熟來自多年累積，而不是單一環節突然完成</div>
+      </div>
+      <div id="timeline-list" class="timeline-list" aria-live="polite"></div>
+      <div class="action-row">
+        <button id="timeline-check" class="action-btn">檢查答案</button>
+        <button id="timeline-reset" class="action-btn secondary">重新打散</button>
+        <span class="hint-text">桌機可拖曳，手機可按上下移動。</span>
+      </div>
+      <div id="timeline-feedback" class="feedback" aria-live="polite"></div>
+    </section>
+
+    <section class="section" id="ecosystem-section">
+      <div class="section-head">
+        <div>
+          <span class="section-tag">C. 生態圈動畫</span>
+          <h2>一部漫畫，如何被創造出來？</h2>
+          <p>從創作者、資料庫到政策與讀者，這不是單向流程，而是一個彼此回應的生態關係。</p>
+        </div>
+        <div class="focus-chip">理解重點：作品不是單點生成，而是在多方支撐中被慢慢推動</div>
+      </div>
+      <div class="ecosystem-wrap">
+        <div id="ecosystem-stage" class="ecosystem-stage">
+          <svg class="steam steam-a" viewBox="0 0 120 80" aria-hidden="true">
+            <path d="M20 70 C10 50, 40 42, 28 18" />
+            <path d="M54 74 C42 50, 72 44, 60 14" />
+            <path d="M88 70 C78 50, 108 40, 96 18" />
+          </svg>
+          <svg class="steam steam-b" viewBox="0 0 120 80" aria-hidden="true">
+            <path d="M18 70 C8 50, 38 42, 24 18" />
+            <path d="M54 74 C42 50, 74 44, 60 14" />
+            <path d="M92 72 C78 50, 108 40, 96 18" />
+          </svg>
+          <svg id="connection-layer" class="connection-layer" viewBox="0 0 900 640" preserveAspectRatio="none" aria-hidden="true"></svg>
+          <div id="center-piece" class="center-piece"></div>
+          <div id="role-nodes-layer"></div>
+        </div>
+        <aside id="detail-card" class="detail-card" aria-live="polite"></aside>
+      </div>
+    </section>
+
+    <section class="section" id="match-section">
+      <div class="section-head">
+        <div>
+          <span class="section-tag">D. 配對理解</span>
+          <h2>誰在做什麼？</h2>
+          <p>把角色與功能接起來，你會更清楚台漫創作鏈並不是由單一人完成。</p>
+        </div>
+        <div class="focus-chip">理解重點：創作、補助、市場、出版與資料，分別由不同角色接住</div>
+      </div>
+      <div class="match-layout">
+        <div>
+          <div id="role-match-list" class="match-list"></div>
+          <div id="match-chip-row" class="chip-row" aria-live="polite"></div>
+        </div>
+        <div id="function-match-list" class="match-list"></div>
+      </div>
+      <div class="action-row">
+        <button id="match-check" class="action-btn">檢查配對</button>
+        <button id="match-reset" class="action-btn secondary">重新開始</button>
+      </div>
+      <div id="match-feedback" class="feedback" aria-live="polite"></div>
+    </section>
+
+    <section class="section" id="vote-section">
+      <div class="section-head">
+        <div>
+          <span class="section-tag">E. 情境投票</span>
+          <h2>如果你支持台漫，你會選？</h2>
+          <p>一筆資源投向哪裡，往往就會影響下一批作品更常出現什麼形式與題材。</p>
+        </div>
+        <div class="focus-chip">理解重點：政策與投資方向，會改變創作的樣貌與產業重心</div>
+      </div>
+      <div id="vote-grid" class="vote-grid"></div>
+      <div id="vote-results" class="result-list" hidden></div>
+      <div id="vote-feedback" class="feedback" aria-live="polite"></div>
+    </section>
+
+    <section class="section" id="summary-section">
+      <div class="section-head">
+        <div>
+          <span class="section-tag">F. 專題收束</span>
+          <h2>讓一部作品被看見，需要哪些支撐？</h2>
+          <p>從飲食記憶、田調、制度到市場，這條路不只關於畫得好，而是關於有沒有足夠的生態讓作品長出來。</p>
+        </div>
+        <div class="focus-chip">理解重點：台漫的成長，來自資料、制度、出版與讀者共同參與</div>
+      </div>
+      <div class="summary-layout">
+        <article class="summary-card">
+          <span class="summary-label">可分享的結尾卡</span>
+          <h3 id="summary-title">臺漫不是只靠靈感，而是資料、制度與合作。</h3>
+          <div id="summary-focus" class="summary-focus">目前最聚焦的切面：故事</div>
+          <p id="summary-copy">當飲食進入漫畫，它也把地方記憶、創作方法與產業支撐一併帶到讀者眼前。</p>
+        </article>
+        <div id="insight-stack" class="insight-stack"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    /*
+      =========================
+      JSON 資料區
+      之後若要修改題目、角色、年份與說明，優先調整這一區。
+      =========================
+    */
+    const DATA = {
+      warmup: {
+        title: "你是哪一種臺漫觀眾？",
+        question: "你看到食物漫畫時，最先注意的是什麼？",
+        options: [
+          {
+            id: "story",
+            label: "故事",
+            desc: "我會先看人物與情節怎麼走",
+            summaryTag: "故事",
+            feedbackTitle: "你從敘事走進飲食漫畫。",
+            feedbackText: "這也接近許多台灣飲食漫畫的核心。它們不只是畫菜色，而是藉由飲食把人物命運、地方記憶與文化脈絡慢慢展開。"
+          },
+          {
+            id: "style",
+            label: "畫風",
+            desc: "我會先被畫面的氣氛吸引",
+            summaryTag: "故事",
+            feedbackTitle: "你注意到作品如何營造閱讀感受。",
+            feedbackText: "在文化敘事型漫畫中，食物的畫法常不只追求可口，而是在畫面裡傳遞年代感、地方性與情緒溫度。"
+          },
+          {
+            id: "food",
+            label: "料理",
+            desc: "我想知道食物本身被怎麼描寫",
+            summaryTag: "田調",
+            feedbackTitle: "你從食物本身切入作品。",
+            feedbackText: "這讓人想到一般美食漫畫，但台灣的飲食漫畫經常再往前一步，把料理細節延伸成文史線索與地方故事。"
+          },
+          {
+            id: "emotion",
+            label: "情感",
+            desc: "我最在意食物勾起了什麼記憶",
+            summaryTag: "故事",
+            feedbackTitle: "你看見了飲食作為情感媒介的力量。",
+            feedbackText: "對台灣漫畫而言，食物常與家族、遷徙與土地經驗連在一起，因此一口滋味也可能是一段文化記憶。"
+          }
+        ]
+      },
+      timeline: [
+        {
+          year: 2008,
+          title: "CCC創作集源於數位典藏",
+          hint: "這個階段先鋪設文化資料基礎，後面才談得上創作串接。",
+          reveal: "從數位典藏出發，建立漫畫與文化資料結合的起點。"
+        },
+        {
+          year: 2009,
+          title: "徵集創作者",
+          hint: "有了資料與平台之後，下一步是讓創作者被納入這個系統。",
+          reveal: "開始培養與聚集台灣本土漫畫創作者。"
+        },
+        {
+          year: 2016,
+          title: "漫畫補助",
+          hint: "這一步代表政府資源正式進入漫畫生態。",
+          reveal: "政策開始明確投入，漫畫創作不再只能靠個別熱情支撐。"
+        },
+        {
+          year: 2018,
+          title: "制度優化",
+          hint: "補助制度不是一次完成，而會依實際生態調整。",
+          reveal: "補助與出版行銷機制逐步修正，支撐條件更加完整。"
+        },
+        {
+          year: 2023,
+          title: "文化黑潮",
+          hint: "當基礎建立後，焦點開始轉向中長篇與國際輸出。",
+          reveal: "開始更明顯地推動中長篇漫畫、IP想像與外譯。"
+        },
+        {
+          year: 2024,
+          title: "海外推廣",
+          hint: "國際市場的拓展常由出版與市場端往前推。",
+          reveal: "出版社與產業端更積極將作品推向海外市場。"
+        }
+      ],
+      ecosystem: {
+        center: {
+          title: "台漫作品",
+          subtitle: "飲食、記憶與創作現場的交會點"
+        },
+        detailIntro: {
+          label: "閱讀提示",
+          title: "把游標停留，或在手機上點擊角色",
+          paragraphs: [
+            "中央是一部台漫作品，周圍每一個角色都代表創作生態中的一棒接力。當某個環節變強，作品被看見的機會就會提高。",
+            "這不是線性的生產線，而是一個資料、政策、出版與讀者互相影響的循環。"
+          ]
+        },
+        roles: [
+          {
+            id: "artist",
+            name: "漫畫家",
+            short: "把田調與經驗轉成故事",
+            detail: "漫畫家不只負責畫畫，也要做田野調查、閱讀史料、整理個人感受，才能把飲食與地方記憶轉化為可信又有感的敘事。",
+            x: 450,
+            y: 92
+          },
+          {
+            id: "database",
+            name: "資料庫",
+            short: "提供文史與地方資料基礎",
+            detail: "資料庫與研究單位讓漫畫家有機會接觸文史材料、地方飲食脈絡與歷史線索，減少創作只憑印象的風險。",
+            x: 694,
+            y: 174
+          },
+          {
+            id: "moc",
+            name: "文化部",
+            short: "透過補助與制度支撐創作",
+            detail: "政策與補助會直接影響創作者能不能持續工作，也會左右作品偏向短篇、長篇，或是否有更多題材被鼓勵出現。",
+            x: 770,
+            y: 362
+          },
+          {
+            id: "taicca",
+            name: "文策院",
+            short: "把作品推向產業與市場",
+            detail: "文策院扮演產業整合與市場連結角色，協助作品從單一本書延伸到改編、授權與更大的內容鏈結。",
+            x: 624,
+            y: 532
+          },
+          {
+            id: "publisher",
+            name: "出版社",
+            short: "編輯、出版與對外推廣",
+            detail: "出版社讓作品被整理成可閱讀的出版物，也可能進一步處理翻譯、版權、行銷與海外合作，成為作者與市場之間的重要橋樑。",
+            x: 276,
+            y: 532
+          },
+          {
+            id: "reader",
+            name: "讀者",
+            short: "回應與市場熱度的來源",
+            detail: "讀者的支持不只是銷量，也會影響作品續作、改編可能與市場信心。當閱讀社群穩定存在，整個生態才有更長遠的動能。",
+            x: 130,
+            y: 362
+          }
+        ]
+      },
+      matching: {
+        roles: [
+          { id: "artist", label: "漫畫家", desc: "把調查、感受與敘事轉成作品" },
+          { id: "moc", label: "文化部", desc: "提供制度與資源支撐創作" },
+          { id: "taicca", label: "文策院", desc: "協助作品走向更大市場" },
+          { id: "publisher", label: "出版社", desc: "讓作品真正被編輯、製作與推向讀者" },
+          { id: "database", label: "資料庫", desc: "提供創作可依循的資料基礎" }
+        ],
+        functions: [
+          { id: "artist", label: "創作" },
+          { id: "moc", label: "補助" },
+          { id: "taicca", label: "市場" },
+          { id: "publisher", label: "出版" },
+          { id: "database", label: "資料" }
+        ]
+      },
+      vote: {
+        options: [
+          {
+            id: "serial",
+            label: "長篇連載",
+            desc: "支持穩定創作節奏與角色經營",
+            summaryTag: "政策",
+            analysis: "如果資源優先流向長篇連載，就表示產業更重視持續供稿與世界觀養成，這也有助於補足台漫目前較常偏短篇的結構。 ",
+            weight: 31
+          },
+          {
+            id: "history",
+            label: "文史題材",
+            desc: "讓田調與文化敘事有更充分的空間",
+            summaryTag: "田調",
+            analysis: "支持文史題材，代表你看重地方記憶與研究基礎。這類作品往往更需要時間、資料與跨領域協作，才能讓文化內容站得住腳。",
+            weight: 28
+          },
+          {
+            id: "crossmedia",
+            label: "跨媒介",
+            desc: "推動影視、桌遊或其他改編可能",
+            summaryTag: "跨媒介",
+            analysis: "把資源投給跨媒介，代表你在意作品是否能延伸成IP。當漫畫能被改編，整條產業鏈就更可能形成持續再投資的循環。",
+            weight: 23
+          },
+          {
+            id: "global",
+            label: "海外推廣",
+            desc: "把作品推向翻譯與國際市場",
+            summaryTag: "國際化",
+            analysis: "重視海外推廣，代表你在意市場規模與文化輸出。不過國際化不只靠內容本身，也需要出版、翻譯與市場端長期配合。",
+            weight: 18
+          }
+        ]
+      },
+      summary: {
+        shareLine: "臺漫不是只靠靈感，而是資料、制度與合作。",
+        supportingText: "當飲食進入漫畫，它也把地方記憶、創作方法與產業支撐一併帶到讀者眼前。",
+        insights: [
+          {
+            title: "飲食是文化記憶的入口",
+            text: "台灣飲食漫畫常不只處理味道本身，而是透過餐桌、地方食材與生活情境，把文化記憶帶進故事。"
+          },
+          {
+            title: "創作背後需要研究支撐",
+            text: "田野調查、文史資料與資料庫，讓作品能超越印象式描寫，真正連到地方與歷史。"
+          },
+          {
+            title: "產業仍在發展，但方向更清楚",
+            text: "從補助到出版，再到跨媒介與海外市場，台漫生態還未完全成熟，但已逐步長出更完整的支撐結構。"
+          }
+        ]
+      }
+    };
+
+    /*
+      =========================
+      狀態
+      =========================
+    */
+    const state = {
+      summaryTag: "故事",
+      warmupChoice: null,
+      timelineOrder: [],
+      selectedRoleId: null,
+      assignments: {},
+      voteChoice: null,
+      ecosystemActive: null
+    };
+
+    const warmupGrid = document.getElementById("warmup-grid");
+    const warmupFeedback = document.getElementById("warmup-feedback");
+    const timelineList = document.getElementById("timeline-list");
+    const timelineFeedback = document.getElementById("timeline-feedback");
+    const ecosystemStage = document.getElementById("ecosystem-stage");
+    const centerPiece = document.getElementById("center-piece");
+    const roleNodesLayer = document.getElementById("role-nodes-layer");
+    const connectionLayer = document.getElementById("connection-layer");
+    const detailCard = document.getElementById("detail-card");
+    const roleMatchList = document.getElementById("role-match-list");
+    const functionMatchList = document.getElementById("function-match-list");
+    const matchChipRow = document.getElementById("match-chip-row");
+    const matchFeedback = document.getElementById("match-feedback");
+    const voteGrid = document.getElementById("vote-grid");
+    const voteResults = document.getElementById("vote-results");
+    const voteFeedback = document.getElementById("vote-feedback");
+    const summaryTitle = document.getElementById("summary-title");
+    const summaryFocus = document.getElementById("summary-focus");
+    const summaryCopy = document.getElementById("summary-copy");
+    const insightStack = document.getElementById("insight-stack");
+
+    function shuffle(array) {
+      const clone = [...array];
+      for (let i = clone.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [clone[i], clone[j]] = [clone[j], clone[i]];
+      }
+      return clone;
+    }
+
+    function showFeedback(target, title, text, isError = false) {
+      target.className = `feedback show${isError ? " error" : ""}`;
+      target.innerHTML = `<strong>${title}</strong><div>${text}</div>`;
+    }
+
+    function updateSummary(extraText = "") {
+      summaryTitle.textContent = DATA.summary.shareLine;
+      summaryFocus.textContent = `目前最聚焦的切面：${state.summaryTag}`;
+      summaryCopy.textContent = extraText || DATA.summary.supportingText;
+    }
+
+    function createIcon(type) {
+      const icons = {
+        center: `
+          <svg viewBox="0 0 64 64" aria-hidden="true">
+            <rect x="14" y="10" width="36" height="44" rx="4" fill="#fff8ef" stroke="#5e4232" stroke-width="2"></rect>
+            <path d="M22 18H42" stroke="#9b5945" stroke-width="2" stroke-linecap="round"></path>
+            <path d="M22 26H42" stroke="#9b5945" stroke-width="2" stroke-linecap="round"></path>
+            <path d="M22 34H36" stroke="#52644f" stroke-width="2" stroke-linecap="round"></path>
+            <path d="M26 44c3-5 9-8 14-8" fill="none" stroke="#a7834f" stroke-width="2" stroke-linecap="round"></path>
+          </svg>
+        `,
+        artist: `
+          <svg viewBox="0 0 64 64" aria-hidden="true">
+            <circle cx="32" cy="20" r="9" fill="#f7ead4" stroke="#5e4232" stroke-width="2"></circle>
+            <path d="M18 48c3-10 10-15 14-15s11 5 14 15" fill="#fff8ef" stroke="#5e4232" stroke-width="2" stroke-linecap="round"></path>
+            <path d="M43 41l8-8" stroke="#9b5945" stroke-width="2.5" stroke-linecap="round"></path>
+            <path d="M49 31l4 4" stroke="#9b5945" stroke-width="2.5" stroke-linecap="round"></path>
+          </svg>
+        `,
+        database: `
+          <svg viewBox="0 0 64 64" aria-hidden="true">
+            <ellipse cx="32" cy="16" rx="16" ry="7" fill="#fff8ef" stroke="#5e4232" stroke-width="2"></ellipse>
+            <path d="M16 16v22c0 4 7 7 16 7s16-3 16-7V16" fill="#fff8ef" stroke="#5e4232" stroke-width="2"></path>
+            <path d="M16 27c0 4 7 7 16 7s16-3 16-7" fill="none" stroke="#9b5945" stroke-width="2"></path>
+            <path d="M16 37c0 4 7 7 16 7s16-3 16-7" fill="none" stroke="#52644f" stroke-width="2"></path>
+          </svg>
+        `,
+        moc: `
+          <svg viewBox="0 0 64 64" aria-hidden="true">
+            <path d="M10 26l22-14 22 14v24H10z" fill="#fff8ef" stroke="#5e4232" stroke-width="2"></path>
+            <path d="M22 52V34h20v18" fill="none" stroke="#9b5945" stroke-width="2"></path>
+            <path d="M32 20v8" stroke="#52644f" stroke-width="2.5" stroke-linecap="round"></path>
+          </svg>
+        `,
+        taicca: `
+          <svg viewBox="0 0 64 64" aria-hidden="true">
+            <rect x="12" y="16" width="40" height="28" rx="5" fill="#fff8ef" stroke="#5e4232" stroke-width="2"></rect>
+            <path d="M20 26h24" stroke="#9b5945" stroke-width="2" stroke-linecap="round"></path>
+            <path d="M20 34h18" stroke="#52644f" stroke-width="2" stroke-linecap="round"></path>
+            <path d="M24 52l8-8 8 8" fill="none" stroke="#a7834f" stroke-width="2.2" stroke-linecap="round"></path>
+          </svg>
+        `,
+        publisher: `
+          <svg viewBox="0 0 64 64" aria-hidden="true">
+            <path d="M16 14h18c5 0 8 3 8 8v28H24c-5 0-8-3-8-8z" fill="#fff8ef" stroke="#5e4232" stroke-width="2"></path>
+            <path d="M42 14h6v36h-6" fill="none" stroke="#9b5945" stroke-width="2"></path>
+            <path d="M23 24h12" stroke="#52644f" stroke-width="2" stroke-linecap="round"></path>
+            <path d="M23 31h10" stroke="#52644f" stroke-width="2" stroke-linecap="round"></path>
+          </svg>
+        `,
+        reader: `
+          <svg viewBox="0 0 64 64" aria-hidden="true">
+            <circle cx="24" cy="22" r="8" fill="#f7ead4" stroke="#5e4232" stroke-width="2"></circle>
+            <path d="M12 49c2-9 7-14 12-14 4 0 9 5 12 14" fill="#fff8ef" stroke="#5e4232" stroke-width="2" stroke-linecap="round"></path>
+            <path d="M40 21h12" stroke="#9b5945" stroke-width="2.2" stroke-linecap="round"></path>
+            <path d="M40 29h10" stroke="#52644f" stroke-width="2.2" stroke-linecap="round"></path>
+          </svg>
+        `
+      };
+      return icons[type] || "";
+    }
+
+    /*
+      =========================
+      A. 暖身互動
+      =========================
+    */
+    function renderWarmup() {
+      warmupGrid.innerHTML = DATA.warmup.options.map((option) => `
+        <button class="option-card" data-warmup-id="${option.id}">
+          <strong>${option.label}</strong>
+          <span>${option.desc}</span>
+        </button>
+      `).join("");
+
+      warmupGrid.querySelectorAll("[data-warmup-id]").forEach((button) => {
+        button.addEventListener("click", () => {
+          const option = DATA.warmup.options.find((item) => item.id === button.dataset.warmupId);
+          state.warmupChoice = option.id;
+          state.summaryTag = option.summaryTag;
+          warmupGrid.querySelectorAll(".option-card").forEach(card => card.style.opacity = card === button ? "1" : "0.72");
+          showFeedback(warmupFeedback, option.feedbackTitle, option.feedbackText);
+          updateSummary(`你目前最關注的是「${option.label}」，這會讓你更容易從作品裡看到飲食如何承載故事與文化記憶。`);
+        });
+      });
+    }
+
+    /*
+      =========================
+      B. 時間軸排序
+      =========================
+    */
+    let draggedYear = null;
+
+    function initTimeline() {
+      state.timelineOrder = shuffle(DATA.timeline.map(item => item.year));
+      renderTimeline();
+    }
+
+    function moveTimelineItem(index, direction) {
+      const target = index + direction;
+      if (target < 0 || target >= state.timelineOrder.length) return;
+      [state.timelineOrder[index], state.timelineOrder[target]] = [state.timelineOrder[target], state.timelineOrder[index]];
+      renderTimeline();
+    }
+
+    function renderTimeline() {
+      timelineList.innerHTML = "";
+      state.timelineOrder.forEach((year, index) => {
+        const item = DATA.timeline.find(entry => entry.year === year);
+        const card = document.createElement("article");
+        card.className = "timeline-card";
+        card.draggable = true;
+        card.dataset.year = item.year;
+        card.innerHTML = `
+          <div class="drag-handle" aria-hidden="true">⋮⋮</div>
+          <div class="timeline-main">
+            <span class="timeline-year">${item.year}</span>
+            <strong>${item.title}</strong>
+            <div class="timeline-explainer">${item.reveal}</div>
+          </div>
+          <div class="timeline-controls">
+            <button class="mini-btn" data-move="up" aria-label="上移">↑</button>
+            <button class="mini-btn" data-move="down" aria-label="下移">↓</button>
+          </div>
+        `;
+
+        card.addEventListener("dragstart", () => {
+          draggedYear = item.year;
+          card.classList.add("dragging");
+        });
+
+        card.addEventListener("dragend", () => {
+          draggedYear = null;
+          card.classList.remove("dragging");
+        });
+
+        card.addEventListener("dragover", (event) => {
+          event.preventDefault();
+        });
+
+        card.addEventListener("drop", (event) => {
+          event.preventDefault();
+          if (draggedYear === null || draggedYear === item.year) return;
+          const from = state.timelineOrder.indexOf(draggedYear);
+          const to = state.timelineOrder.indexOf(item.year);
+          state.timelineOrder.splice(from, 1);
+          state.timelineOrder.splice(to, 0, draggedYear);
+          renderTimeline();
+        });
+
+        card.querySelectorAll("[data-move]").forEach((btn) => {
+          btn.addEventListener("click", () => moveTimelineItem(index, btn.dataset.move === "up" ? -1 : 1));
+        });
+
+        timelineList.appendChild(card);
+      });
+    }
+
+    function checkTimeline() {
+      const correctYears = DATA.timeline.map(item => item.year);
+      const cards = [...timelineList.children];
+      let wrongCount = 0;
+
+      cards.forEach((card, index) => {
+        const currentYear = Number(card.dataset.year);
+        const correct = currentYear === correctYears[index];
+        card.dataset.state = correct ? "right" : "wrong";
+        card.classList.remove("revealed");
+        if (!correct) wrongCount += 1;
+      });
+
+      if (wrongCount === 0) {
+        cards.forEach((card) => card.classList.add("revealed"));
+        state.summaryTag = "政策";
+        showFeedback(
+          timelineFeedback,
+          "順序正確，制度演進的脈絡已經浮現。",
+          "從資料基礎、創作者徵集，到補助、制度優化與海外布局，可以看見台漫生態是慢慢被補齊的，而不是忽然成熟。"
+        );
+        updateSummary("你已經把重要節點串起來，也看見台漫生態如何從資料基礎一路延伸到政策與海外市場。");
+        return;
+      }
+
+      cards.forEach((card) => {
+        if (card.dataset.state === "wrong") {
+          const item = DATA.timeline.find(entry => entry.year === Number(card.dataset.year));
+          const explainer = card.querySelector(".timeline-explainer");
+          explainer.textContent = `提示：${item.hint}`;
+          card.classList.add("revealed");
+        }
+      });
+
+      showFeedback(
+        timelineFeedback,
+        "還差一點，幾個節點的位置還能再調整。",
+        `目前有 ${wrongCount} 張卡片位置不對。先看錯誤卡片下方的提示，想想究竟是先有資料與創作者平台，還是先有補助與海外推進。`,
+        true
+      );
+    }
+
+    /*
+      =========================
+      C. 生態圈動畫
+      =========================
+    */
+    function renderEcosystem() {
+      centerPiece.innerHTML = `
+        <div class="center-card">
+          ${createIcon("center")}
+          <div>
+            <strong>${DATA.ecosystem.center.title}</strong>
+            <span>${DATA.ecosystem.center.subtitle}</span>
+          </div>
+        </div>
+      `;
+
+      roleNodesLayer.innerHTML = "";
+      connectionLayer.innerHTML = "";
+
+      const cx = 450;
+      const cy = 320;
+
+      DATA.ecosystem.roles.forEach((role) => {
+        const line = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        const path = `M ${cx} ${cy} Q ${(cx + role.x) / 2} ${(cy + role.y) / 2 - 18} ${role.x} ${role.y}`;
+        line.setAttribute("d", path);
+        line.setAttribute("class", "connection-line");
+        line.dataset.roleId = role.id;
+        connectionLayer.appendChild(line);
+
+        const node = document.createElement("button");
+        node.className = "role-node";
+        node.type = "button";
+        node.dataset.roleId = role.id;
+        node.style.left = `${(role.x / 900) * 100}%`;
+        node.style.top = `${(role.y / 640) * 100}%`;
+        node.innerHTML = `
+          ${createIcon(role.id)}
+          <strong>${role.name}</strong>
+          <span>${role.short}</span>
+        `;
+
+        node.addEventListener("mouseenter", () => {
+          if (window.innerWidth > 860) setActiveEcosystemRole(role.id);
+        });
+        node.addEventListener("focus", () => setActiveEcosystemRole(role.id));
+        node.addEventListener("click", () => setActiveEcosystemRole(role.id));
+
+        roleNodesLayer.appendChild(node);
+      });
+
+      ecosystemStage.addEventListener("mouseleave", () => {
+        if (window.innerWidth > 860) resetEcosystemDetail();
+      });
+
+      resetEcosystemDetail();
+    }
+
+    function setActiveEcosystemRole(roleId) {
+      state.ecosystemActive = roleId;
+      const role = DATA.ecosystem.roles.find(item => item.id === roleId);
+      ecosystemStage.classList.add("dimmed");
+      roleNodesLayer.querySelectorAll(".role-node").forEach((node) => {
+        node.classList.toggle("active", node.dataset.roleId === roleId);
+      });
+      connectionLayer.querySelectorAll(".connection-line").forEach((line) => {
+        line.style.opacity = line.dataset.roleId === roleId ? "1" : "0.14";
+      });
+
+      detailCard.innerHTML = `
+        <span class="detail-label">生態角色</span>
+        <h3>${role.name}</h3>
+        <p>${role.short}</p>
+        <p>${role.detail}</p>
+      `;
+    }
+
+    function resetEcosystemDetail() {
+      state.ecosystemActive = null;
+      ecosystemStage.classList.remove("dimmed");
+      roleNodesLayer.querySelectorAll(".role-node").forEach((node) => node.classList.remove("active"));
+      connectionLayer.querySelectorAll(".connection-line").forEach((line) => {
+        line.style.opacity = "";
+      });
+
+      detailCard.innerHTML = `
+        <span class="detail-label">${DATA.ecosystem.detailIntro.label}</span>
+        <h3>${DATA.ecosystem.detailIntro.title}</h3>
+        <p>${DATA.ecosystem.detailIntro.paragraphs[0]}</p>
+        <p>${DATA.ecosystem.detailIntro.paragraphs[1]}</p>
+      `;
+    }
+
+    /*
+      =========================
+      D. 配對遊戲
+      =========================
+    */
+    function initMatching() {
+      state.assignments = {};
+      state.selectedRoleId = null;
+      renderMatching();
+    }
+
+    function renderMatching() {
+      roleMatchList.innerHTML = "";
+      functionMatchList.innerHTML = "";
+      matchChipRow.innerHTML = "";
+
+      const roles = shuffle([...DATA.matching.roles]);
+      const functions = shuffle([...DATA.matching.functions]);
+
+      roles.forEach((role) => {
+        const card = document.createElement("article");
+        card.className = "match-card";
+        card.innerHTML = `
+          <button class="match-role" data-role-id="${role.id}" draggable="true">
+            <strong>${role.label}</strong>
+            <span>${role.desc}</span>
+          </button>
+        `;
+
+        const button = card.querySelector("button");
+        button.addEventListener("click", () => {
+          state.selectedRoleId = role.id;
+          renderMatchChips();
+          showFeedback(
+            matchFeedback,
+            "已選擇角色。",
+            `接著替「${role.label}」找出最對應的功能。這一步要理解的是每一棒由誰接住。`
+          );
+        });
+        button.addEventListener("dragstart", () => {
+          state.selectedRoleId = role.id;
+        });
+
+        roleMatchList.appendChild(card);
+      });
+
+      functions.forEach((func) => {
+        const assignedRoleId = Object.keys(state.assignments).find((roleId) => state.assignments[roleId] === func.id);
+        const card = document.createElement("article");
+        card.className = "match-card";
+        card.innerHTML = `
+          <div class="match-desc"><strong>${func.label}</strong></div>
+          <div class="drop-zone" data-function-id="${func.id}">
+            ${assignedRoleId
+              ? `<button class="match-role"><strong>${DATA.matching.roles.find(item => item.id === assignedRoleId).label}</strong></button>`
+              : `<div class="match-desc">拖曳角色到這裡，或先點左邊角色再點這裡。</div>`}
+          </div>
+        `;
+
+        const zone = card.querySelector(".drop-zone");
+        zone.addEventListener("dragover", (event) => {
+          event.preventDefault();
+          zone.classList.add("active");
+        });
+        zone.addEventListener("dragleave", () => zone.classList.remove("active"));
+        zone.addEventListener("drop", (event) => {
+          event.preventDefault();
+          zone.classList.remove("active");
+          if (state.selectedRoleId) assignRoleToFunction(state.selectedRoleId, func.id);
+        });
+        zone.addEventListener("click", () => {
+          if (state.selectedRoleId) assignRoleToFunction(state.selectedRoleId, func.id);
+        });
+
+        functionMatchList.appendChild(card);
+      });
+
+      renderMatchChips();
+    }
+
+    function renderMatchChips() {
+      matchChipRow.innerHTML = "";
+      if (!state.selectedRoleId) {
+        matchChipRow.classList.remove("show");
+        return;
+      }
+
+      matchChipRow.classList.add("show");
+      DATA.matching.functions.forEach((func) => {
+        const btn = document.createElement("button");
+        btn.className = "chip-btn";
+        btn.textContent = func.label;
+        btn.disabled = Object.values(state.assignments).includes(func.id) && state.assignments[state.selectedRoleId] !== func.id;
+        btn.addEventListener("click", () => assignRoleToFunction(state.selectedRoleId, func.id));
+        matchChipRow.appendChild(btn);
+      });
+    }
+
+    function assignRoleToFunction(roleId, functionId) {
+      Object.keys(state.assignments).forEach((assignedRoleId) => {
+        if (state.assignments[assignedRoleId] === functionId) delete state.assignments[assignedRoleId];
+      });
+      state.assignments[roleId] = functionId;
+      renderMatching();
+    }
+
+    function checkMatching() {
+      const zones = [...functionMatchList.querySelectorAll(".drop-zone")];
+      let wrongCount = 0;
+
+      zones.forEach((zone) => {
+        zone.classList.remove("correct", "wrong");
+        const functionId = zone.dataset.functionId;
+        const matchedRoleId = Object.keys(state.assignments).find((roleId) => state.assignments[roleId] === functionId);
+
+        if (!matchedRoleId) {
+          zone.classList.add("wrong");
+          wrongCount += 1;
+          return;
+        }
+
+        const correct = matchedRoleId === functionId;
+        zone.classList.add(correct ? "correct" : "wrong");
+        if (!correct) wrongCount += 1;
+      });
+
+      if (wrongCount === 0) {
+        state.summaryTag = "協作";
+        showFeedback(
+          matchFeedback,
+          "配對完成，分工關係已經接上。",
+          "創作不是單一角色完成，而是協作。漫畫家、文化部、文策院、出版社與資料庫，各自接住不同工作，作品才有機會穩定長出來。"
+        );
+        updateSummary("你已經把生態中的分工關係接起來，看見作品背後不是單人衝刺，而是多人協作。");
+        return;
+      }
+
+      showFeedback(
+        matchFeedback,
+        "還有幾個位置可以再想一下。",
+        "先回想誰負責創作、誰負責補助、誰接市場、誰做出版、誰提供資料。每個角色的工作都不同，但彼此缺一塊，生態就會變得不穩。",
+        true
+      );
+    }
+
+    /*
+      =========================
+      E. 投票互動
+      =========================
+    */
+    function renderVote() {
+      voteGrid.innerHTML = DATA.vote.options.map((option) => `
+        <button class="vote-card" data-vote-id="${option.id}">
+          <strong>${option.label}</strong>
+          <span>${option.desc}</span>
+          <small>點擊後顯示情境分析</small>
+        </button>
+      `).join("");
+
+      voteGrid.querySelectorAll("[data-vote-id]").forEach((button) => {
+        button.addEventListener("click", () => {
+          const option = DATA.vote.options.find((item) => item.id === button.dataset.voteId);
+          state.voteChoice = option.id;
+          state.summaryTag = option.summaryTag;
+          voteGrid.querySelectorAll(".vote-card").forEach((card) => {
+            card.classList.toggle("selected", card === button);
+          });
+          renderVoteResults();
+          showFeedback(voteFeedback, `你把資源先投給了「${option.label}」。`, option.analysis);
+          updateSummary(`你此刻最關注的是「${option.label}」，這也反映出政策與投資會如何左右台漫接下來更容易長出什麼樣的作品。`);
+        });
+      });
+    }
+
+    function renderVoteResults() {
+      const total = DATA.vote.options.reduce((sum, item) => sum + item.weight, 0);
+      voteResults.hidden = false;
+      voteResults.innerHTML = DATA.vote.options.map((option) => {
+        const percentage = Math.round((option.weight / total) * 100);
+        const selected = option.id === state.voteChoice;
+        return `
+          <article class="result-item">
+            <strong>${option.label}${selected ? "・你的選擇" : ""}</strong>
+            <div class="bar-row">
+              <div class="bar"><span style="width:${percentage}%"></span></div>
+              <div>${percentage}%</div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    /*
+      =========================
+      F. 結尾卡
+      =========================
+    */
+    function renderInsights() {
+      insightStack.innerHTML = DATA.summary.insights.map((item) => `
+        <article class="insight-card">
+          <h4>${item.title}</h4>
+          <p>${item.text}</p>
+        </article>
+      `).join("");
+      updateSummary();
+    }
+
+    /*
+      =========================
+      滾動動畫
+      =========================
+    */
+    function initScrollAnimations() {
+      const targets = document.querySelectorAll(".hero, .section");
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("in-view");
+          }
+        });
+      }, {
+        threshold: 0.18
+      });
+
+      targets.forEach((target) => observer.observe(target));
+    }
+
+    /*
+      =========================
+      事件
+      =========================
+    */
+    document.getElementById("timeline-check").addEventListener("click", checkTimeline);
+    document.getElementById("timeline-reset").addEventListener("click", () => {
+      initTimeline();
+      timelineFeedback.className = "feedback";
+      timelineFeedback.innerHTML = "";
+    });
+
+    document.getElementById("match-check").addEventListener("click", checkMatching);
+    document.getElementById("match-reset").addEventListener("click", () => {
+      initMatching();
+      matchFeedback.className = "feedback";
+      matchFeedback.innerHTML = "";
+    });
+
+    window.addEventListener("resize", () => {
+      if (window.innerWidth <= 860) {
+        resetEcosystemDetail();
+      }
+    });
+
+    /*
+      =========================
+      初始化
+      =========================
+    */
+    renderWarmup();
+    initTimeline();
+    renderEcosystem();
+    initMatching();
+    renderVote();
+    renderInsights();
+    initScrollAnimations();
+  </script>
+</body>
+</html>

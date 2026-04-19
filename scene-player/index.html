@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scene Player Demo</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <main class="sp-demo-page">
+    <section class="sp-demo-wrap">
+      <h1 class="sp-demo-title">互動場景播放器</h1>
+      <p class="sp-demo-text">
+        這是可嵌入的 `scene-player` 示範頁。把四張圖片放到同層的 `images/` 資料夾後，就能直接切換播放。
+      </p>
+      <div id="scene-player-demo"></div>
+    </section>
+  </main>
+
+  <script src="./script.js"></script>
+  <script>
+    initScenePlayer(document.getElementById("scene-player-demo"));
+  </script>
+</body>
+</html>
